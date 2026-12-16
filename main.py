@@ -14,8 +14,10 @@ TEXT = (
 
 
 def main() -> None:
-    assert "\n" not in TEXT
-    assert 1 <= len(TEXT) <= 120, len(TEXT)
+    # The gate fails anything empty, multi-line, or over 120 characters,
+    # so the program refuses to write a line that would not be judged.
+    if not TEXT or "\n" in TEXT or len(TEXT) > 120:
+        raise ValueError(f"entry must be one line of 1-120 chars, got {len(TEXT)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(TEXT + "\n")
